@@ -1,0 +1,1776 @@
+{
+  "name": "BallotSight L&A Test Benchmark",
+  "version": "1.0",
+  "jurisdiction": "Bexar County, Texas (fictional test precinct)",
+  "precinct": "Bexar Test Precinct 042",
+  "synthetic": true,
+  "disclaimer": "All ballots, names and results are synthetic test data. NOT AN OFFICIAL BALLOT.",
+  "legal_reference": "Texas Election Code Chapter 129 (Voting System Ballots), Sec. 129.023 (Public Test of Logic and Accuracy)",
+  "contests": [
+    {
+      "id": "county_clerk",
+      "title": "COUNTY CLERK",
+      "vote_for": 1,
+      "options": [
+        {
+          "id": "vasquez",
+          "label": "MARIA VASQUEZ"
+        },
+        {
+          "id": "whitfield",
+          "label": "DANIEL WHITFIELD"
+        }
+      ]
+    },
+    {
+      "id": "prop_a",
+      "title": "PROPOSITION A",
+      "subtitle": "Issuance of $42,000,000 in bonds for county road improvements",
+      "vote_for": 1,
+      "options": [
+        {
+          "id": "for",
+          "label": "FOR"
+        },
+        {
+          "id": "against",
+          "label": "AGAINST"
+        }
+      ]
+    },
+    {
+      "id": "school_board_d3",
+      "title": "SCHOOL BOARD DISTRICT 3",
+      "vote_for": 1,
+      "options": [
+        {
+          "id": "okafor",
+          "label": "GRACE OKAFOR"
+        },
+        {
+          "id": "lindqvist",
+          "label": "PETER LINDQVIST"
+        },
+        {
+          "id": "ramirez",
+          "label": "SOFIA RAMIREZ"
+        }
+      ]
+    },
+    {
+      "id": "precinct_constable",
+      "title": "PRECINCT CONSTABLE",
+      "vote_for": 1,
+      "options": [
+        {
+          "id": "brooks",
+          "label": "JAMES BROOKS"
+        },
+        {
+          "id": "nguyen",
+          "label": "LINH NGUYEN"
+        }
+      ]
+    }
+  ],
+  "video": {
+    "file": "la-test-deck-discrepancy.mp4",
+    "deck": "B",
+    "resolution": "1280x720",
+    "fps": 30,
+    "timestamp_overlay_format": "mm:ss.s",
+    "segments": [
+      {
+        "segment": 1,
+        "kind": "ballot",
+        "ballot_number": 1,
+        "file": "deck-b-ballot-01.png",
+        "start_s": 0.0,
+        "end_s": 2.4,
+        "start": "00:00.0",
+        "end": "00:02.4",
+        "sample_frame_s": 1.2,
+        "sample_frame": "00:01.2"
+      },
+      {
+        "segment": 2,
+        "kind": "ballot",
+        "ballot_number": 2,
+        "file": "deck-b-ballot-02.png",
+        "start_s": 2.4,
+        "end_s": 4.8,
+        "start": "00:02.4",
+        "end": "00:04.8",
+        "sample_frame_s": 3.6,
+        "sample_frame": "00:03.6"
+      },
+      {
+        "segment": 3,
+        "kind": "ballot",
+        "ballot_number": 3,
+        "file": "deck-b-ballot-03.png",
+        "start_s": 4.8,
+        "end_s": 7.2,
+        "start": "00:04.8",
+        "end": "00:07.2",
+        "sample_frame_s": 6.0,
+        "sample_frame": "00:06.0"
+      },
+      {
+        "segment": 4,
+        "kind": "ballot",
+        "ballot_number": 4,
+        "file": "deck-b-ballot-04.png",
+        "start_s": 7.2,
+        "end_s": 9.6,
+        "start": "00:07.2",
+        "end": "00:09.6",
+        "sample_frame_s": 8.4,
+        "sample_frame": "00:08.4"
+      },
+      {
+        "segment": 5,
+        "kind": "ballot",
+        "ballot_number": 5,
+        "file": "deck-b-ballot-05.png",
+        "start_s": 9.6,
+        "end_s": 12.0,
+        "start": "00:09.6",
+        "end": "00:12.0",
+        "sample_frame_s": 10.8,
+        "sample_frame": "00:10.8"
+      },
+      {
+        "segment": 6,
+        "kind": "ballot",
+        "ballot_number": 6,
+        "file": "deck-b-ballot-06.png",
+        "start_s": 12.0,
+        "end_s": 14.4,
+        "start": "00:12.0",
+        "end": "00:14.4",
+        "sample_frame_s": 13.2,
+        "sample_frame": "00:13.2"
+      },
+      {
+        "segment": 7,
+        "kind": "results_tape",
+        "file": "tape-discrepancy.png",
+        "start_s": 14.4,
+        "end_s": 18.0,
+        "start": "00:14.4",
+        "end": "00:18.0",
+        "sample_frame_s": 16.2,
+        "sample_frame": "00:16.2"
+      }
+    ],
+    "duration_s": 18.0
+  },
+  "decks": {
+    "A": {
+      "label": "Clean Control",
+      "ballot_count": 6,
+      "ballots": [
+        {
+          "ballot_number": 1,
+          "file": "deck-a-ballot-01.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "vasquez",
+            "prop_a": "for",
+            "school_board_d3": "okafor",
+            "precinct_constable": "brooks"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "FOR",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "tape_recorded": {
+            "county_clerk": "vasquez",
+            "prop_a": "for",
+            "school_board_d3": "okafor",
+            "precinct_constable": "brooks"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "FOR",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": true
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": false
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": true
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": false
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": true
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": false
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": true
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": false
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 2,
+          "file": "deck-a-ballot-02.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "whitfield",
+            "prop_a": "against",
+            "school_board_d3": "lindqvist",
+            "precinct_constable": "nguyen"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "DANIEL WHITFIELD",
+            "prop_a": "AGAINST",
+            "school_board_d3": "PETER LINDQVIST",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "tape_recorded": {
+            "county_clerk": "whitfield",
+            "prop_a": "against",
+            "school_board_d3": "lindqvist",
+            "precinct_constable": "nguyen"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "DANIEL WHITFIELD",
+            "prop_a": "AGAINST",
+            "school_board_d3": "PETER LINDQVIST",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": false
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": true
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": false
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": true
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": false
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": true
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": false
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": true
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 3,
+          "file": "deck-a-ballot-03.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "vasquez",
+            "prop_a": "for",
+            "school_board_d3": "ramirez",
+            "precinct_constable": "brooks"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "FOR",
+            "school_board_d3": "SOFIA RAMIREZ",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "tape_recorded": {
+            "county_clerk": "vasquez",
+            "prop_a": "for",
+            "school_board_d3": "ramirez",
+            "precinct_constable": "brooks"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "FOR",
+            "school_board_d3": "SOFIA RAMIREZ",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": true
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": false
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": true
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": false
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": false
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": false
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": true
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": true
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": false
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 4,
+          "file": "deck-a-ballot-04.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "vasquez",
+            "prop_a": "against",
+            "school_board_d3": "okafor",
+            "precinct_constable": "nguyen"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "AGAINST",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "tape_recorded": {
+            "county_clerk": "vasquez",
+            "prop_a": "against",
+            "school_board_d3": "okafor",
+            "precinct_constable": "nguyen"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "AGAINST",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": true
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": false
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": false
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": true
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": true
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": false
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": false
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": true
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 5,
+          "file": "deck-a-ballot-05.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "whitfield",
+            "prop_a": "for",
+            "school_board_d3": "lindqvist",
+            "precinct_constable": "brooks"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "DANIEL WHITFIELD",
+            "prop_a": "FOR",
+            "school_board_d3": "PETER LINDQVIST",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "tape_recorded": {
+            "county_clerk": "whitfield",
+            "prop_a": "for",
+            "school_board_d3": "lindqvist",
+            "precinct_constable": "brooks"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "DANIEL WHITFIELD",
+            "prop_a": "FOR",
+            "school_board_d3": "PETER LINDQVIST",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": false
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": true
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": true
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": false
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": false
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": true
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": true
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": false
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 6,
+          "file": "deck-a-ballot-06.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "vasquez",
+            "prop_a": "against",
+            "school_board_d3": "okafor",
+            "precinct_constable": "nguyen"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "AGAINST",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "tape_recorded": {
+            "county_clerk": "vasquez",
+            "prop_a": "against",
+            "school_board_d3": "okafor",
+            "precinct_constable": "nguyen"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "AGAINST",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": true
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": false
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": false
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": true
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": true
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": false
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": false
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": true
+              }
+            }
+          }
+        }
+      ],
+      "tape": {
+        "file": "tape-clean.png",
+        "printed_at": "2026-12-21 08:14:32",
+        "checksum": "654D-E1C8",
+        "printed_totals": {
+          "county_clerk": {
+            "vasquez": 4,
+            "whitfield": 2,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "prop_a": {
+            "for": 3,
+            "against": 3,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "school_board_d3": {
+            "okafor": 3,
+            "lindqvist": 2,
+            "ramirez": 1,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "precinct_constable": {
+            "brooks": 3,
+            "nguyen": 3,
+            "undervotes": 0,
+            "overvotes": 0
+          }
+        },
+        "hand_count_totals": {
+          "county_clerk": {
+            "vasquez": 4,
+            "whitfield": 2,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "prop_a": {
+            "for": 3,
+            "against": 3,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "school_board_d3": {
+            "okafor": 3,
+            "lindqvist": 2,
+            "ramirez": 1,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "precinct_constable": {
+            "brooks": 3,
+            "nguyen": 3,
+            "undervotes": 0,
+            "overvotes": 0
+          }
+        }
+      },
+      "expected_discrepancies": [],
+      "expected_verdict": "PASS"
+    },
+    "B": {
+      "label": "Planted Discrepancy",
+      "ballot_count": 6,
+      "ballots": [
+        {
+          "ballot_number": 1,
+          "file": "deck-b-ballot-01.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "vasquez",
+            "prop_a": "for",
+            "school_board_d3": "okafor",
+            "precinct_constable": "brooks"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "FOR",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "tape_recorded": {
+            "county_clerk": "vasquez",
+            "prop_a": "for",
+            "school_board_d3": "okafor",
+            "precinct_constable": "brooks"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "FOR",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": true
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": false
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": true
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": false
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": true
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": false
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": true
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": false
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 2,
+          "file": "deck-b-ballot-02.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "whitfield",
+            "prop_a": "against",
+            "school_board_d3": "lindqvist",
+            "precinct_constable": "nguyen"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "DANIEL WHITFIELD",
+            "prop_a": "AGAINST",
+            "school_board_d3": "PETER LINDQVIST",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "tape_recorded": {
+            "county_clerk": "whitfield",
+            "prop_a": "against",
+            "school_board_d3": "lindqvist",
+            "precinct_constable": "nguyen"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "DANIEL WHITFIELD",
+            "prop_a": "AGAINST",
+            "school_board_d3": "PETER LINDQVIST",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": false
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": true
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": false
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": true
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": false
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": true
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": false
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": true
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 3,
+          "file": "deck-b-ballot-03.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "vasquez",
+            "prop_a": "for",
+            "school_board_d3": "ramirez",
+            "precinct_constable": "brooks"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "FOR",
+            "school_board_d3": "SOFIA RAMIREZ",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "tape_recorded": {
+            "county_clerk": "vasquez",
+            "prop_a": "against",
+            "school_board_d3": "ramirez",
+            "precinct_constable": "brooks"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "AGAINST",
+            "school_board_d3": "SOFIA RAMIREZ",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": true
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": false
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": true
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": false
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": false
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": false
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": true
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": true
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": false
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 4,
+          "file": "deck-b-ballot-04.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "vasquez",
+            "prop_a": "against",
+            "school_board_d3": "okafor",
+            "precinct_constable": "nguyen"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "AGAINST",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "tape_recorded": {
+            "county_clerk": "vasquez",
+            "prop_a": "against",
+            "school_board_d3": "okafor",
+            "precinct_constable": "nguyen"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "AGAINST",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": true
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": false
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": false
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": true
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": true
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": false
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": false
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": true
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 5,
+          "file": "deck-b-ballot-05.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "vasquez",
+            "prop_a": "for",
+            "school_board_d3": "lindqvist",
+            "precinct_constable": "brooks"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "MARIA VASQUEZ",
+            "prop_a": "FOR",
+            "school_board_d3": "PETER LINDQVIST",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "tape_recorded": {
+            "county_clerk": null,
+            "prop_a": "for",
+            "school_board_d3": "lindqvist",
+            "precinct_constable": "brooks"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "UNDERVOTE",
+            "prop_a": "FOR",
+            "school_board_d3": "PETER LINDQVIST",
+            "precinct_constable": "JAMES BROOKS"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": true
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": false
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": true
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": false
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": false
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": true
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": true
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": false
+              }
+            }
+          }
+        },
+        {
+          "ballot_number": 6,
+          "file": "deck-b-ballot-06.png",
+          "resolution": "1200x1600",
+          "hand_marked": {
+            "county_clerk": "whitfield",
+            "prop_a": "against",
+            "school_board_d3": "okafor",
+            "precinct_constable": "nguyen"
+          },
+          "hand_marked_labels": {
+            "county_clerk": "DANIEL WHITFIELD",
+            "prop_a": "AGAINST",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "tape_recorded": {
+            "county_clerk": "whitfield",
+            "prop_a": "against",
+            "school_board_d3": "okafor",
+            "precinct_constable": "nguyen"
+          },
+          "tape_recorded_labels": {
+            "county_clerk": "DANIEL WHITFIELD",
+            "prop_a": "AGAINST",
+            "school_board_d3": "GRACE OKAFOR",
+            "precinct_constable": "LINH NGUYEN"
+          },
+          "oval_regions": {
+            "county_clerk": {
+              "vasquez": {
+                "bbox": [
+                  120,
+                  473,
+                  196,
+                  507
+                ],
+                "filled": false
+              },
+              "whitfield": {
+                "bbox": [
+                  120,
+                  560,
+                  196,
+                  594
+                ],
+                "filled": true
+              }
+            },
+            "prop_a": {
+              "for": {
+                "bbox": [
+                  120,
+                  787,
+                  196,
+                  821
+                ],
+                "filled": false
+              },
+              "against": {
+                "bbox": [
+                  120,
+                  858,
+                  196,
+                  892
+                ],
+                "filled": true
+              }
+            },
+            "school_board_d3": {
+              "okafor": {
+                "bbox": [
+                  120,
+                  1037,
+                  196,
+                  1069
+                ],
+                "filled": true
+              },
+              "lindqvist": {
+                "bbox": [
+                  120,
+                  1095,
+                  196,
+                  1128
+                ],
+                "filled": false
+              },
+              "ramirez": {
+                "bbox": [
+                  120,
+                  1154,
+                  196,
+                  1186
+                ],
+                "filled": false
+              }
+            },
+            "precinct_constable": {
+              "brooks": {
+                "bbox": [
+                  120,
+                  1340,
+                  196,
+                  1374
+                ],
+                "filled": false
+              },
+              "nguyen": {
+                "bbox": [
+                  120,
+                  1427,
+                  196,
+                  1461
+                ],
+                "filled": true
+              }
+            }
+          }
+        }
+      ],
+      "tape": {
+        "file": "tape-discrepancy.png",
+        "printed_at": "2026-12-21 08:41:07",
+        "checksum": "F2A4-B8F2",
+        "printed_totals": {
+          "county_clerk": {
+            "vasquez": 3,
+            "whitfield": 2,
+            "undervotes": 1,
+            "overvotes": 0
+          },
+          "prop_a": {
+            "for": 2,
+            "against": 4,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "school_board_d3": {
+            "okafor": 3,
+            "lindqvist": 2,
+            "ramirez": 1,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "precinct_constable": {
+            "brooks": 3,
+            "nguyen": 3,
+            "undervotes": 0,
+            "overvotes": 0
+          }
+        },
+        "hand_count_totals": {
+          "county_clerk": {
+            "vasquez": 4,
+            "whitfield": 2,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "prop_a": {
+            "for": 3,
+            "against": 3,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "school_board_d3": {
+            "okafor": 3,
+            "lindqvist": 2,
+            "ramirez": 1,
+            "undervotes": 0,
+            "overvotes": 0
+          },
+          "precinct_constable": {
+            "brooks": 3,
+            "nguyen": 3,
+            "undervotes": 0,
+            "overvotes": 0
+          }
+        }
+      },
+      "expected_discrepancies": [
+        {
+          "ballot_number": 3,
+          "contest": "prop_a",
+          "type": "selection_mismatch",
+          "hand_marked": "for",
+          "tape_recorded": "against",
+          "description": "Ballot #3: Proposition A oval is filled for FOR, but the printed tape records AGAINST.",
+          "video_timestamp": "00:06.0",
+          "video_timestamp_s": 6.0,
+          "video_segment": [
+            "00:04.8",
+            "00:07.2"
+          ],
+          "tape_timestamp": "00:16.2"
+        },
+        {
+          "ballot_number": 5,
+          "contest": "county_clerk",
+          "type": "dropped_mark_recorded_as_undervote",
+          "hand_marked": "vasquez",
+          "tape_recorded": null,
+          "description": "Ballot #5: County Clerk has a clear filled mark for MARIA VASQUEZ, but the printed tape records it as an undervote.",
+          "video_timestamp": "00:10.8",
+          "video_timestamp_s": 10.8,
+          "video_segment": [
+            "00:09.6",
+            "00:12.0"
+          ],
+          "tape_timestamp": "00:16.2"
+        }
+      ],
+      "expected_verdict": "FAIL"
+    }
+  }
+}
