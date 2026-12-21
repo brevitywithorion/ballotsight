@@ -1,3 +1,4 @@
+import { videoSegmentForBallot } from "./decks";
 import type {
   ContestDefinition,
   ContestRecountResult,
@@ -17,6 +18,8 @@ export interface RecountInput {
   ballots: ExtractedBallotFrame[];
   printedTape: ContestTapeTotals[];
   auditedAt?: string;
+  tapeChecksum?: string;
+  tapeImagePath?: string;
 }
 
 function stableStringify(value: unknown): string {
@@ -118,40 +121,65 @@ export async function runDeterministicRecount(input: RecountInput): Promise<Reco
       status: contestHasMismatch ? "MISMATCH" : "MATCH",
     });
 
-    // Pinpoint causal ballot frames for any mismatch in this contest
+    // Pinpoint causal ballot frames for any mismatch in this contest.
+    // Preferred: ballot-by-ballot comparison against the tabulator's per-ballot record
+    // (tabulatorReadAs or tapeRecordedOptionId), which names the exact ballot and timestamp.
     if (contestHasMismatch) {
       let matchedCausalFrame = false;
+      const hasPerBallotRecord = input.ballots.some((b) => {
+        const m = b.marks.find((mk) => mk.contestId === contest.id);
+        return Boolean(m && (m.tabulatorReadAs !== undefined || m.tapeRecordedOptionId !== undefined));
+      });
 
-      for (const ballot of input.ballots) {
-        const mark = ballot.marks.find((m) => m.contestId === contest.id);
-        if (!mark || !mark.tabulatorReadAs) continue;
+      if (hasPerBallotRecord) {
+        for (const ballot of input.ballots) {
+          const mark = ballot.marks.find((m) => m.contestId === contest.id);
+          if (!mark) continue;
+          const tapeRead: string[] | undefined =
+            mark.tabulatorReadAs ??
+            (mark.tapeRecordedOptionId !== undefined
+              ? mark.tapeRecordedOptionId
+                ? [mark.tapeRecordedOptionId]
+                : []
+              : undefined);
+          if (!tapeRead) continue;
 
-        const actualSorted = [...mark.selectedOptionIds].sort().join(",");
-        const tabSorted = [...mark.tabulatorReadAs].sort().join(",");
-        if (actualSorted !== tabSorted) {
+          const hand = mark.selectedOptionIds.filter((id) => validOptionIds.has(id));
+          const actualSorted = [...hand].sort().join(",");
+          const tabSorted = [...tapeRead].sort().join(",");
+          if (actualSorted === tabSorted) continue;
+
           matchedCausalFrame = true;
-          const isMissedUndervote = mark.selectedOptionIds.length > 0 && mark.tabulatorReadAs.length === 0;
+          const category: DiscrepancyEvidence["category"] =
+            hand.length > 0 && tapeRead.length === 0
+              ? "MISSED_MARK_UNDERVOTE"
+              : hand.length === 0 && tapeRead.length > 0
+                ? "PHANTOM_MARK_RECORDED"
+                : "MISATTRIBUTED_MARK";
           discrepancies.push({
-            id: `disc-${contest.id}-${ballot.ballotId.toLowerCase()}`,
+            id: `disc-${contest.id}-ballot-${ballot.sequenceNumber}`,
             contestId: contest.id,
             contestTitle: contest.title,
             ballotId: ballot.ballotId,
+            ballotNumber: ballot.sequenceNumber,
+            imagePath: ballot.imagePath,
+            videoSegment: videoSegmentForBallot(ballot.sequenceNumber),
             frameTimestampSec: ballot.frameTimestampSec,
             timestampLabel: ballot.timestampLabel,
             severity: "CRITICAL",
-            category: isMissedUndervote ? "MISSED_MARK_UNDERVOTE" : "MISATTRIBUTED_MARK",
-            expectedMark: labelForOptions(contest, mark.selectedOptionIds),
-            tapeReported: labelForOptions(contest, mark.tabulatorReadAs),
+            category,
+            expectedMark: labelForOptions(contest, hand),
+            tapeReported: labelForOptions(contest, tapeRead),
             bubbleFillScore: mark.bubbleFillScore,
             confidence: mark.confidence,
             reason:
               mark.visualNote ??
-              `Ballot ${ballot.ballotId} at ${ballot.timestampLabel} shows ${labelForOptions(contest, mark.selectedOptionIds)} (fill ${Math.round(mark.bubbleFillScore * 100)}%), but printed tape attributed ${labelForOptions(contest, mark.tabulatorReadAs)}.`,
+              `Ballot #${ballot.sequenceNumber} at ${ballot.timestampLabel} shows ${labelForOptions(contest, hand)}, but the printed tape recorded ${labelForOptions(contest, tapeRead)}.`,
           });
         }
       }
 
-      // If no per-ballot tabulatorReadAs annotation existed (e.g. custom judge upload), emit aggregate mismatch evidence
+      // No per-ballot record available (e.g. custom judge upload with tape totals only): aggregate evidence
       if (!matchedCausalFrame) {
         const mismatchedOpts = options.filter((o) => o.status === "MISMATCH");
         const deltaSummary = mismatchedOpts
@@ -162,16 +190,23 @@ export async function runDeterministicRecount(input: RecountInput): Promise<Reco
           id: `disc-${contest.id}-aggregate`,
           contestId: contest.id,
           contestTitle: contest.title,
-          ballotId: lastBallot?.ballotId ?? "TAPE-SUMMARY",
+          ballotId: "Printed results tape",
+          imagePath: input.tapeImagePath,
           frameTimestampSec: lastBallot?.frameTimestampSec ?? 0,
-          timestampLabel: lastBallot?.timestampLabel ?? "0:00",
+          timestampLabel: lastBallot?.timestampLabel ?? "00:00.0",
           severity: "CRITICAL",
-          category: overvoteDelta !== 0 ? "OVERVOTE_MISMATCH" : "TAPE_TOTAL_MISMATCH",
-          expectedMark: deltaSummary || `Undervotes: ${independentUndervotes}, Overvotes: ${independentOvervotes}`,
-          tapeReported: `Tape Undervotes: ${tape.undervotes}, Overvotes: ${tape.overvotes}`,
+          category: overvoteDelta !== 0 && mismatchedOpts.length === 0 ? "OVERVOTE_MISMATCH" : "TAPE_TOTAL_MISMATCH",
+          expectedMark:
+            deltaSummary ||
+            `Undervotes ${independentUndervotes}, Overvotes ${independentOvervotes}`,
+          tapeReported: `Tape undervotes ${tape.undervotes}, overvotes ${tape.overvotes}${
+            undervoteDelta !== 0 ? ` (undervote delta ${undervoteDelta})` : ""
+          }`,
           bubbleFillScore: 0.95,
           confidence: 0.97,
-          reason: `Independent recount diverged from printed tabulator tape in ${contest.title}: ${deltaSummary || "undervote/overvote count mismatch"}.`,
+          reason: `Independent recount diverged from the printed tabulator tape in ${contest.title}: ${
+            deltaSummary || "undervote/overvote count mismatch"
+          }.`,
         });
       }
     }
@@ -188,7 +223,13 @@ export async function runDeterministicRecount(input: RecountInput): Promise<Reco
       if (mark && mark.selectedOptionIds.length > 0 && mark.selectedOptionIds.length <= contest.maxSelections) {
         independentCumulativeValid += 1;
       }
-      const tabIds = mark?.tabulatorReadAs ?? mark?.selectedOptionIds ?? [];
+      const tabIds =
+        mark?.tabulatorReadAs ??
+        (mark && mark.tapeRecordedOptionId !== undefined
+          ? mark.tapeRecordedOptionId
+            ? [mark.tapeRecordedOptionId]
+            : []
+          : mark?.selectedOptionIds ?? []);
       if (tabIds.length > 0 && tabIds.length <= contest.maxSelections) {
         tapeCumulativeValid += 1;
       }
@@ -212,6 +253,7 @@ export async function runDeterministicRecount(input: RecountInput): Promise<Reco
 
   const hashMaterial = {
     deckId: input.deckId,
+    tapeChecksum: input.tapeChecksum ?? null,
     precinct: input.precinct,
     overallStatus,
     contests: contestResults,
@@ -232,5 +274,7 @@ export async function runDeterministicRecount(input: RecountInput): Promise<Reco
     discrepancies,
     timeline,
     auditHashSha256,
+    tapeChecksum: input.tapeChecksum,
+    tapeImagePath: input.tapeImagePath,
   };
 }

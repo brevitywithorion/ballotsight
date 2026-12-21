@@ -28,8 +28,11 @@ export function AuditWorkbench() {
   const [ballotImageDataUrl, setBallotImageDataUrl] = useState<string | undefined>(undefined);
   const [tapeImageName, setTapeImageName] = useState<string>("");
   const [tapeImageDataUrl, setTapeImageDataUrl] = useState<string | undefined>(undefined);
-  const [customVanceTape, setCustomVanceTape] = useState<number>(4);
-  const [customThorneTape, setCustomThorneTape] = useState<number>(4);
+  // Custom fault simulator starts from Deck B's printed tape (checksum F2A4-B8F2).
+  const [customPropForTape, setCustomPropForTape] = useState<number>(2);
+  const [customPropAgainstTape, setCustomPropAgainstTape] = useState<number>(4);
+  const [customVasquezTape, setCustomVasquezTape] = useState<number>(3);
+  const [customClerkUndervotes, setCustomClerkUndervotes] = useState<number>(1);
 
   // Composio checklist draft state
   const [reviewerName, setReviewerName] = useState<string>("Precinct L&A Observer");
@@ -51,16 +54,19 @@ export function AuditWorkbench() {
               jurisdiction: jur,
               contests: MOCK_CONTESTS,
               customBallots: PLANTED_DISCREPANCY_DECK.ballots,
-              customTape: [
-                {
-                  contestId: "mayor",
-                  optionCounts: { vance: customVanceTape, thorne: customThorneTape, patel: 3 },
-                  undervotes: 0,
-                  overvotes: 1,
-                  totalBallotsCast: 12,
-                },
-                ...PLANTED_DISCREPANCY_DECK.printedTape.slice(1),
-              ],
+              customTape: PLANTED_DISCREPANCY_DECK.printedTape.map((row) => {
+                if (row.contestId === "prop_a") {
+                  return { ...row, optionCounts: { ...row.optionCounts, for: customPropForTape, against: customPropAgainstTape } };
+                }
+                if (row.contestId === "county_clerk") {
+                  return {
+                    ...row,
+                    optionCounts: { ...row.optionCounts, vasquez: customVasquezTape },
+                    undervotes: customClerkUndervotes,
+                  };
+                }
+                return row;
+              }),
               ballotImageDataUrl,
               tapeImageDataUrl,
             }
@@ -136,9 +142,12 @@ export function AuditWorkbench() {
 
   const isClean = activeTab === "clean-control-2026";
   const tapePreviewSrc = isClean ? "/media/tape-clean.png" : "/media/tape-discrepancy.png";
-  const ballotGallery = isClean
-    ? ["/media/deck-a-ballot-01.png", "/media/deck-a-ballot-03.png", "/media/deck-a-ballot-05.png"]
-    : ["/media/deck-b-ballot-02.png", "/media/deck-b-ballot-03.png", "/media/deck-b-ballot-05.png"];
+  const evidence = result?.deckEvidence;
+  const ballotGallery =
+    evidence?.ballotImages.map((b) => b.imagePath).filter((p): p is string => Boolean(p)) ??
+    (isClean
+      ? [1, 2, 3, 4, 5, 6].map((n) => `/media/deck-a-ballot-0${n}.png`)
+      : [1, 2, 3, 4, 5, 6].map((n) => `/media/deck-b-ballot-0${n}.png`));
 
   return (
     <section id="demo" className="section">
@@ -243,28 +252,54 @@ export function AuditWorkbench() {
                 </div>
                 <div>
                   <label style={{ display: "block", fontSize: "0.8rem", color: "#9eb0cc", marginBottom: 6 }}>
-                    Printed Tape — Elena Vance Count (Truth: 5)
+                    Tape — Proposition A FOR (Hand count: 3)
                   </label>
                   <input
                     type="number"
                     className="text-input"
                     min={0}
-                    max={12}
-                    value={customVanceTape}
-                    onChange={(e) => setCustomVanceTape(Number(e.target.value))}
+                    max={6}
+                    value={customPropForTape}
+                    onChange={(e) => setCustomPropForTape(Number(e.target.value))}
                   />
                 </div>
                 <div>
                   <label style={{ display: "block", fontSize: "0.8rem", color: "#9eb0cc", marginBottom: 6 }}>
-                    Printed Tape — Marcus Thorne Count (Truth: 3)
+                    Tape — Proposition A AGAINST (Hand count: 3)
                   </label>
                   <input
                     type="number"
                     className="text-input"
                     min={0}
-                    max={12}
-                    value={customThorneTape}
-                    onChange={(e) => setCustomThorneTape(Number(e.target.value))}
+                    max={6}
+                    value={customPropAgainstTape}
+                    onChange={(e) => setCustomPropAgainstTape(Number(e.target.value))}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: "block", fontSize: "0.8rem", color: "#9eb0cc", marginBottom: 6 }}>
+                    Tape — County Clerk MARIA VASQUEZ (Hand count: 4)
+                  </label>
+                  <input
+                    type="number"
+                    className="text-input"
+                    min={0}
+                    max={6}
+                    value={customVasquezTape}
+                    onChange={(e) => setCustomVasquezTape(Number(e.target.value))}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: "block", fontSize: "0.8rem", color: "#9eb0cc", marginBottom: 6 }}>
+                    Tape — County Clerk Undervotes (Hand count: 0)
+                  </label>
+                  <input
+                    type="number"
+                    className="text-input"
+                    min={0}
+                    max={6}
+                    value={customClerkUndervotes}
+                    onChange={(e) => setCustomClerkUndervotes(Number(e.target.value))}
                   />
                 </div>
               </div>
@@ -325,6 +360,18 @@ export function AuditWorkbench() {
                     {result.report.auditHashSha256.slice(0, 24)}…
                   </div>
                 </div>
+              </div>
+
+              <div style={{ fontSize: "0.84rem", color: "#9eb0cc", marginBottom: 16 }}>
+                <strong style={{ color: "#f1f5fb" }}>{result.report.deckName}</strong> · {result.report.precinct}
+                {evidence?.benchmarkDeck ? ` · Benchmark Deck ${evidence.benchmarkDeck}` : ""}
+                {result.report.tapeChecksum ? (
+                  <>
+                    {" "}· Tape checksum <span className="mono" style={{ color: "#7dd3fc" }}>{result.report.tapeChecksum}</span>
+                  </>
+                ) : null}
+                {evidence?.tapePrintedAt ? ` · Printed ${evidence.tapePrintedAt}` : ""}
+                <div style={{ marginTop: 4 }}>{result.vision.note}</div>
               </div>
 
               <div className="workbench-grid">
@@ -472,20 +519,36 @@ export function AuditWorkbench() {
                           </div>
                         </div>
                         <p style={{ margin: "8px 0 0", fontSize: "0.82rem", color: "#cbd5e1" }}>{disc.reason}</p>
+                        {disc.videoSegment && (
+                          <div className="mono" style={{ fontSize: "0.74rem", color: "#9eb0cc", marginTop: 6 }}>
+                            Video segment {disc.videoSegment[0]}–{disc.videoSegment[1]} · sample frame {disc.timestampLabel}
+                          </div>
+                        )}
+                        {disc.imagePath && (
+                          <a href={disc.imagePath} target="_blank" rel="noreferrer">
+                            <img
+                              src={disc.imagePath}
+                              alt={`Causal frame evidence: ${disc.ballotId}`}
+                              className="media-thumb"
+                              style={{ marginTop: 10 }}
+                            />
+                          </a>
+                        )}
                       </div>
                     ))
                   )}
 
                   <div style={{ marginTop: 14 }}>
                     <div style={{ fontSize: "0.8rem", color: "#9eb0cc", marginBottom: 6 }}>
-                      Printed Tabulator Results Tape ({isClean ? "Clean Control" : "Discrepancy Deck"})
+                      Printed Tabulator Results Tape ({isClean ? "Deck A · Clean Control" : "Deck B · Planted Discrepancy"}
+                      {result.report.tapeChecksum ? ` · ${result.report.tapeChecksum}` : ""})
                     </div>
-                    <img src={tapePreviewSrc} alt="Printed tabulator results tape" className="media-thumb" />
+                    <img src={evidence?.tapeImagePath ?? tapePreviewSrc} alt="Printed tabulator results tape" className="media-thumb" />
                   </div>
 
                   <div style={{ marginTop: 14 }}>
                     <div style={{ fontSize: "0.8rem", color: "#9eb0cc", marginBottom: 6 }}>
-                      Sample Inspected Ballot Scans
+                      All {ballotGallery.length} Inspected Ballot Scans ({isClean ? "Deck A" : "Deck B"})
                     </div>
                     <div className="ballot-gallery">
                       {ballotGallery.map((src) => (

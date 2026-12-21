@@ -1,305 +1,165 @@
-import type { ContestDefinition, MockTestDeck } from "./types";
+import benchmark from "../../public/media/benchmark-cases.json";
+import type {
+  BallotContestMark,
+  ContestDefinition,
+  ContestTapeTotals,
+  ExtractedBallotFrame,
+  MockTestDeck,
+} from "./types";
 
-export const MOCK_CONTESTS: ContestDefinition[] = [
-  {
-    id: "mayor",
-    title: "Mayor (Fictional Civic Mock)",
-    maxSelections: 1,
-    options: [
-      { id: "vance", label: "Elena Vance", party: "Civic Renewal" },
-      { id: "thorne", label: "Marcus Thorne", party: "Metro Forward" },
-      { id: "patel", label: "Priya Patel", party: "Independent" },
-    ],
-  },
-  {
-    id: "council-d4",
-    title: "City Council — District 4",
-    maxSelections: 1,
-    options: [
-      { id: "alvarez", label: "David Alvarez", party: "Nonpartisan" },
-      { id: "chen", label: "Hannah Chen", party: "Nonpartisan" },
-    ],
-  },
-  {
-    id: "prop-a",
-    title: "Proposition A — Municipal Parks & Trails Bond",
-    maxSelections: 1,
-    options: [
-      { id: "yes", label: "FOR (Yes)" },
-      { id: "no", label: "AGAINST (No)" },
-    ],
-  },
-];
+/**
+ * Preloaded L&A test decks are generated directly from the bundled benchmark
+ * (public/media/benchmark-cases.json) so the workbench, ballot PNGs, thermal tapes,
+ * la-test-deck-discrepancy.mp4 and ballotsight-sample-30s.mp4 agree 1:1:
+ * Bexar Test Precinct 042, 6 ballots per deck, 4 contests.
+ */
 
-export const CLEAN_CONTROL_DECK: MockTestDeck = {
-  id: "clean-control-2026",
-  name: "Clean Control Deck — 0 Discrepancies",
-  precinct: "Mock Precinct 402-A (Bexar Civic Lab)",
-  electionLabel: "Pre-Election Logic & Accuracy Verification Deck",
-  description:
-    "12-ballot L&A control test deck including 1 intentional undervote and 1 intentional overvote. Optical tabulator tape matches the independent Nemotron 3.5 Super VL recount on every contest.",
-  videoDurationSec: 30,
-  expectedStatus: "PASS",
-  contests: MOCK_CONTESTS,
-  ballots: [
-    {
-      ballotId: "LA-402-01",
-      sequenceNumber: 1,
-      frameTimestampSec: 3,
-      timestampLabel: "0:03",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["vance"], bubbleFillScore: 0.96, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["alvarez"], bubbleFillScore: 0.95, confidence: 0.99 },
-        { contestId: "prop-a", selectedOptionIds: ["yes"], bubbleFillScore: 0.94, confidence: 0.98 },
-      ],
-    },
-    {
-      ballotId: "LA-402-02",
-      sequenceNumber: 2,
-      frameTimestampSec: 5,
-      timestampLabel: "0:05",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["thorne"], bubbleFillScore: 0.97, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["chen"], bubbleFillScore: 0.96, confidence: 0.99 },
-        { contestId: "prop-a", selectedOptionIds: ["no"], bubbleFillScore: 0.95, confidence: 0.99 },
-      ],
-    },
-    {
-      ballotId: "LA-402-03",
-      sequenceNumber: 3,
-      frameTimestampSec: 8,
-      timestampLabel: "0:08",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["vance"], bubbleFillScore: 0.95, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["alvarez"], bubbleFillScore: 0.94, confidence: 0.98 },
-        { contestId: "prop-a", selectedOptionIds: ["yes"], bubbleFillScore: 0.96, confidence: 0.99 },
-      ],
-    },
-    {
-      ballotId: "LA-402-04",
-      sequenceNumber: 4,
-      frameTimestampSec: 10,
-      timestampLabel: "0:10",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["patel"], bubbleFillScore: 0.93, confidence: 0.98 },
-        { contestId: "council-d4", selectedOptionIds: ["chen"], bubbleFillScore: 0.95, confidence: 0.99 },
-        { contestId: "prop-a", selectedOptionIds: ["yes"], bubbleFillScore: 0.94, confidence: 0.99 },
-      ],
-    },
-    {
-      ballotId: "LA-402-05",
-      sequenceNumber: 5,
-      frameTimestampSec: 13,
-      timestampLabel: "0:13",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["thorne"], bubbleFillScore: 0.96, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["alvarez"], bubbleFillScore: 0.97, confidence: 0.99 },
-        { contestId: "prop-a", selectedOptionIds: ["no"], bubbleFillScore: 0.95, confidence: 0.99 },
-      ],
-    },
-    {
-      ballotId: "LA-402-06",
-      sequenceNumber: 6,
-      frameTimestampSec: 15,
-      timestampLabel: "0:15",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["vance"], bubbleFillScore: 0.98, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["chen"], bubbleFillScore: 0.95, confidence: 0.99 },
-        { contestId: "prop-a", selectedOptionIds: ["yes"], bubbleFillScore: 0.96, confidence: 0.99 },
-      ],
-    },
-    {
-      ballotId: "LA-402-07",
-      sequenceNumber: 7,
-      frameTimestampSec: 18,
-      timestampLabel: "0:18",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["vance"], bubbleFillScore: 0.97, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["alvarez"], bubbleFillScore: 0.94, confidence: 0.98 },
-        { contestId: "prop-a", selectedOptionIds: ["yes"], bubbleFillScore: 0.95, confidence: 0.99 },
-      ],
-    },
-    {
-      ballotId: "LA-402-08",
-      sequenceNumber: 8,
-      frameTimestampSec: 20,
-      timestampLabel: "0:20",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["patel"], bubbleFillScore: 0.94, confidence: 0.98 },
-        { contestId: "council-d4", selectedOptionIds: [], bubbleFillScore: 0.02, confidence: 0.99, visualNote: "Intentional L&A undervote check" },
-        { contestId: "prop-a", selectedOptionIds: ["no"], bubbleFillScore: 0.96, confidence: 0.99 },
-      ],
-    },
-    {
-      ballotId: "LA-402-09",
-      sequenceNumber: 9,
-      frameTimestampSec: 22,
-      timestampLabel: "0:22",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["vance", "thorne"], bubbleFillScore: 0.95, confidence: 0.99, visualNote: "Intentional L&A overvote check" },
-        { contestId: "council-d4", selectedOptionIds: ["chen"], bubbleFillScore: 0.96, confidence: 0.99 },
-        { contestId: "prop-a", selectedOptionIds: ["yes"], bubbleFillScore: 0.95, confidence: 0.99 },
-      ],
-    },
-    {
-      ballotId: "LA-402-10",
-      sequenceNumber: 10,
-      frameTimestampSec: 25,
-      timestampLabel: "0:25",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["thorne"], bubbleFillScore: 0.95, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["alvarez"], bubbleFillScore: 0.95, confidence: 0.99 },
-        { contestId: "prop-a", selectedOptionIds: ["yes"], bubbleFillScore: 0.96, confidence: 0.99 },
-      ],
-    },
-    {
-      ballotId: "LA-402-11",
-      sequenceNumber: 11,
-      frameTimestampSec: 27,
-      timestampLabel: "0:27",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["vance"], bubbleFillScore: 0.96, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["chen"], bubbleFillScore: 0.94, confidence: 0.98 },
-        { contestId: "prop-a", selectedOptionIds: ["yes"], bubbleFillScore: 0.93, confidence: 0.98 },
-      ],
-    },
-    {
-      ballotId: "LA-402-12",
-      sequenceNumber: 12,
-      frameTimestampSec: 29,
-      timestampLabel: "0:29",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["patel"], bubbleFillScore: 0.95, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["alvarez"], bubbleFillScore: 0.96, confidence: 0.99 },
-        { contestId: "prop-a", selectedOptionIds: ["no"], bubbleFillScore: 0.95, confidence: 0.99 },
-      ],
-    },
-  ],
-  printedTape: [
-    {
-      contestId: "mayor",
-      optionCounts: { vance: 5, thorne: 3, patel: 3 },
-      undervotes: 0,
-      overvotes: 1,
-      totalBallotsCast: 12,
-    },
-    {
-      contestId: "council-d4",
-      optionCounts: { alvarez: 6, chen: 5 },
-      undervotes: 1,
-      overvotes: 0,
-      totalBallotsCast: 12,
-    },
-    {
-      contestId: "prop-a",
-      optionCounts: { yes: 8, no: 4 },
-      undervotes: 0,
-      overvotes: 0,
-      totalBallotsCast: 12,
-    },
-  ],
+interface BenchmarkBallot {
+  ballot_number: number;
+  file: string;
+  hand_marked: Record<string, string | null>;
+  tape_recorded: Record<string, string | null>;
+}
+
+interface BenchmarkTotals {
+  [contestId: string]: Record<string, number>;
+}
+
+interface BenchmarkDeck {
+  label: string;
+  ballot_count: number;
+  ballots: BenchmarkBallot[];
+  tape: {
+    file: string;
+    printed_at: string;
+    checksum: string;
+    printed_totals: BenchmarkTotals;
+    hand_count_totals: BenchmarkTotals;
+  };
+}
+
+interface VideoSegment {
+  kind: string;
+  ballot_number?: number;
+  sample_frame_s: number;
+  sample_frame: string;
+  start: string;
+  end: string;
+}
+
+const BENCH = benchmark as unknown as {
+  precinct: string;
+  jurisdiction: string;
+  disclaimer: string;
+  contests: Array<{ id: string; title: string; subtitle?: string; vote_for: number; options: Array<{ id: string; label: string }> }>;
+  video: { file: string; duration_s: number; segments: VideoSegment[] };
+  decks: { A: BenchmarkDeck; B: BenchmarkDeck };
 };
 
-export const PLANTED_DISCREPANCY_DECK: MockTestDeck = {
-  id: "planted-discrepancy-2026",
-  name: "Planted Discrepancy Deck — 2 Mismatched Marks Caught",
-  precinct: "Mock Precinct 402-B (Bexar Civic Lab)",
-  electionLabel: "Pre-Election Logic & Accuracy Fault-Injection Deck",
-  description:
-    "12-ballot L&A fault-injection deck simulating two real-world tabulator configuration errors: (1) a candidate-row mapping swap at 0:22 on Ballot LA-402-07 and (2) an optical light-mark threshold miss at 0:27 on Ballot LA-402-11.",
-  videoDurationSec: 30,
-  expectedStatus: "DISCREPANCY_FOUND",
-  contests: MOCK_CONTESTS,
-  ballots: [
-    ...CLEAN_CONTROL_DECK.ballots.slice(0, 6),
-    {
-      ballotId: "LA-402-07",
-      sequenceNumber: 7,
-      frameTimestampSec: 22,
-      timestampLabel: "0:22",
-      marks: [
-        {
-          contestId: "mayor",
-          selectedOptionIds: ["vance"],
-          bubbleFillScore: 0.97,
-          confidence: 0.99,
-          visualNote: "Clear 97% oval fill for Elena Vance; tabulator row-map offset credited Marcus Thorne.",
-          tabulatorReadAs: ["thorne"],
-        },
-        { contestId: "council-d4", selectedOptionIds: ["alvarez"], bubbleFillScore: 0.94, confidence: 0.98 },
-        { contestId: "prop-a", selectedOptionIds: ["yes"], bubbleFillScore: 0.95, confidence: 0.99 },
-      ],
-    },
-    {
-      ...CLEAN_CONTROL_DECK.ballots[7],
-      frameTimestampSec: 24,
-      timestampLabel: "0:24",
-    },
-    {
-      ...CLEAN_CONTROL_DECK.ballots[8],
-      frameTimestampSec: 25,
-      timestampLabel: "0:25",
-    },
-    {
-      ...CLEAN_CONTROL_DECK.ballots[9],
-      frameTimestampSec: 26,
-      timestampLabel: "0:26",
-    },
-    {
-      ballotId: "LA-402-11",
-      sequenceNumber: 11,
-      frameTimestampSec: 27,
-      timestampLabel: "0:27",
-      marks: [
-        { contestId: "mayor", selectedOptionIds: ["vance"], bubbleFillScore: 0.96, confidence: 0.99 },
-        { contestId: "council-d4", selectedOptionIds: ["chen"], bubbleFillScore: 0.94, confidence: 0.98 },
-        {
-          contestId: "prop-a",
-          selectedOptionIds: ["yes"],
-          bubbleFillScore: 0.84,
-          confidence: 0.96,
-          visualNote: "Valid 84% oval fill for FOR (Yes); scanner optical threshold dropped mark as undervote.",
-          tabulatorReadAs: [],
-        },
-      ],
-    },
-    {
-      ...CLEAN_CONTROL_DECK.ballots[11],
-      frameTimestampSec: 29,
-      timestampLabel: "0:29",
-    },
-  ],
-  printedTape: [
-    {
-      contestId: "mayor",
-      // Discrepancy #1: Vance is 4 instead of 5; Thorne is 4 instead of 3
-      optionCounts: { vance: 4, thorne: 4, patel: 3 },
-      undervotes: 0,
-      overvotes: 1,
-      totalBallotsCast: 12,
-    },
-    {
-      contestId: "council-d4",
-      optionCounts: { alvarez: 6, chen: 5 },
-      undervotes: 1,
-      overvotes: 0,
-      totalBallotsCast: 12,
-    },
-    {
-      contestId: "prop-a",
-      // Discrepancy #2: Yes is 7 instead of 8; undervotes is 1 instead of 0
-      optionCounts: { yes: 7, no: 4 },
-      undervotes: 1,
-      overvotes: 0,
-      totalBallotsCast: 12,
-    },
-  ],
-};
+export const BENCHMARK_PRECINCT = BENCH.precinct;
 
-export const MOCK_DECKS: MockTestDeck[] = [
-  PLANTED_DISCREPANCY_DECK,
-  CLEAN_CONTROL_DECK,
-];
+export const MOCK_CONTESTS: ContestDefinition[] = BENCH.contests.map((c) => ({
+  id: c.id,
+  title: c.subtitle ? `${c.title} — ${c.subtitle}` : c.title,
+  maxSelections: c.vote_for,
+  options: c.options.map((o) => ({ id: o.id, label: o.label })),
+}));
+
+const SEGMENTS = new Map<number, VideoSegment>(
+  BENCH.video.segments.filter((s) => s.kind === "ballot" && s.ballot_number).map((s) => [s.ballot_number!, s])
+);
+
+export function videoSegmentForBallot(ballotNumber: number): [string, string] | undefined {
+  const seg = SEGMENTS.get(ballotNumber);
+  return seg ? [seg.start, seg.end] : undefined;
+}
+
+function toTape(totals: BenchmarkTotals, ballotCount: number): ContestTapeTotals[] {
+  return MOCK_CONTESTS.map((contest) => {
+    const row = totals[contest.id] ?? {};
+    const optionCounts: Record<string, number> = {};
+    for (const opt of contest.options) optionCounts[opt.id] = row[opt.id] ?? 0;
+    return {
+      contestId: contest.id,
+      optionCounts,
+      undervotes: row.undervotes ?? 0,
+      overvotes: row.overvotes ?? 0,
+      totalBallotsCast: ballotCount,
+    };
+  });
+}
+
+function toBallots(deck: BenchmarkDeck, letter: "A" | "B"): ExtractedBallotFrame[] {
+  return deck.ballots.map((b) => {
+    const seg = SEGMENTS.get(b.ballot_number);
+    const marks: BallotContestMark[] = MOCK_CONTESTS.map((contest) => {
+      const hand = b.hand_marked[contest.id] ?? null;
+      const tape = b.tape_recorded[contest.id] ?? null;
+      const mark: BallotContestMark = {
+        contestId: contest.id,
+        selectedOptionIds: hand ? [hand] : [],
+        bubbleFillScore: hand ? 0.96 : 0.02,
+        confidence: 0.99,
+        tapeRecordedOptionId: tape,
+      };
+      if (hand !== tape) {
+        mark.tabulatorReadAs = tape ? [tape] : [];
+        mark.visualNote =
+          `Ballot #${b.ballot_number} (${contest.title.split(" — ")[0]}): ballot shows ${
+            hand ? contest.options.find((o) => o.id === hand)?.label ?? hand : "no selection"
+          }, printed tape recorded ${tape ? contest.options.find((o) => o.id === tape)?.label ?? tape : "Undervote"}.`;
+      }
+      return mark;
+    });
+    return {
+      ballotId: `Deck ${letter} · Ballot #${b.ballot_number}`,
+      sequenceNumber: b.ballot_number,
+      frameTimestampSec: seg?.sample_frame_s ?? 0,
+      timestampLabel: seg?.sample_frame ?? "00:00.0",
+      imagePath: `/media/${b.file}`,
+      marks,
+    };
+  });
+}
+
+function buildDeck(letter: "A" | "B", id: string, name: string, expectedStatus: MockTestDeck["expectedStatus"], description: string): MockTestDeck {
+  const deck = BENCH.decks[letter];
+  return {
+    id,
+    name,
+    precinct: BENCH.precinct,
+    electionLabel: "Pre-Election Logic & Accuracy Verification Deck (synthetic)",
+    description,
+    videoDurationSec: BENCH.video.duration_s,
+    expectedStatus,
+    benchmarkDeck: letter,
+    tapeImagePath: `/media/${deck.tape.file}`,
+    tapeChecksum: deck.tape.checksum,
+    tapePrintedAt: deck.tape.printed_at,
+    videoPath: letter === "B" ? `/media/${BENCH.video.file}` : undefined,
+    contests: MOCK_CONTESTS,
+    ballots: toBallots(deck, letter),
+    printedTape: toTape(deck.tape.printed_totals, deck.ballot_count),
+  };
+}
+
+export const CLEAN_CONTROL_DECK: MockTestDeck = buildDeck(
+  "A",
+  "clean-control-2026",
+  "Clean Control Deck — 0 Discrepancies",
+  "PASS",
+  "Deck A: 6 synthetic L&A test ballots for Bexar Test Precinct 042. The printed results tape (checksum 654D-E1C8) matches the independent hand-mark recount on every contest."
+);
+
+export const PLANTED_DISCREPANCY_DECK: MockTestDeck = buildDeck(
+  "B",
+  "planted-discrepancy-2026",
+  "Planted Discrepancy Deck — 2 Mismatched Marks Caught",
+  "DISCREPANCY_FOUND",
+  "Deck B: 6 synthetic L&A test ballots for Bexar Test Precinct 042 with two planted tabulator faults: Ballot #3 (00:06.0) Proposition A filled FOR but tape recorded AGAINST, and Ballot #5 (00:10.8) County Clerk filled MARIA VASQUEZ but tape recorded an undervote. Printed tape checksum F2A4-B8F2."
+);
+
+export const MOCK_DECKS: MockTestDeck[] = [PLANTED_DISCREPANCY_DECK, CLEAN_CONTROL_DECK];
 
 export function getDeckById(deckId: string): MockTestDeck | undefined {
   return MOCK_DECKS.find((deck) => deck.id === deckId);

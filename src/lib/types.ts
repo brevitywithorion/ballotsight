@@ -24,6 +24,12 @@ export interface BallotContestMark {
   visualNote?: string;
   /** If known in a labeled benchmark, what the tabulator misread this ballot as */
   tabulatorReadAs?: string[];
+  /**
+   * Per-ballot record printed/recorded by the tabulator for this contest (benchmark ground truth or
+   * per-ballot cast-vote record). null = recorded as undervote. When present on any ballot of a
+   * contest, the engine compares ballot-by-ballot and names the exact causal ballot frame.
+   */
+  tapeRecordedOptionId?: string | null;
 }
 
 export interface ExtractedBallotFrame {
@@ -31,6 +37,8 @@ export interface ExtractedBallotFrame {
   sequenceNumber: number;
   frameTimestampSec: number;
   timestampLabel: string;
+  /** Bundled ballot scan image, e.g. /media/deck-b-ballot-03.png */
+  imagePath?: string;
   marks: BallotContestMark[];
 }
 
@@ -50,6 +58,12 @@ export interface MockTestDeck {
   description: string;
   videoDurationSec: number;
   expectedStatus: "PASS" | "DISCREPANCY_FOUND";
+  /** Benchmark deck letter from public/media/benchmark-cases.json */
+  benchmarkDeck?: "A" | "B";
+  tapeImagePath?: string;
+  tapeChecksum?: string;
+  tapePrintedAt?: string;
+  videoPath?: string;
   contests: ContestDefinition[];
   ballots: ExtractedBallotFrame[];
   printedTape: ContestTapeTotals[];
@@ -87,7 +101,15 @@ export interface DiscrepancyEvidence {
   frameTimestampSec: number;
   timestampLabel: string;
   severity: "CRITICAL" | "WARNING";
-  category: "MISATTRIBUTED_MARK" | "MISSED_MARK_UNDERVOTE" | "TAPE_TOTAL_MISMATCH" | "OVERVOTE_MISMATCH";
+  category:
+    | "MISATTRIBUTED_MARK"
+    | "MISSED_MARK_UNDERVOTE"
+    | "PHANTOM_MARK_RECORDED"
+    | "TAPE_TOTAL_MISMATCH"
+    | "OVERVOTE_MISMATCH";
+  ballotNumber?: number;
+  imagePath?: string;
+  videoSegment?: [string, string];
   expectedMark: string;
   tapeReported: string;
   bubbleFillScore: number;
@@ -119,6 +141,8 @@ export interface RecountReport {
   discrepancies: DiscrepancyEvidence[];
   timeline: TimelinePoint[];
   auditHashSha256: string;
+  tapeImagePath?: string;
+  tapeChecksum?: string;
 }
 
 export interface JurisdictionCitation {
@@ -127,6 +151,16 @@ export interface JurisdictionCitation {
   url: string;
   snippet: string;
   jurisdiction: string;
+}
+
+export interface DeckEvidence {
+  benchmarkDeck?: "A" | "B";
+  precinct: string;
+  tapeImagePath?: string;
+  tapeChecksum?: string;
+  tapePrintedAt?: string;
+  videoPath?: string;
+  ballotImages: Array<{ ballotNumber: number; ballotId: string; imagePath?: string; timestampLabel: string }>;
 }
 
 export interface AuditApiResponse {
@@ -139,6 +173,7 @@ export interface AuditApiResponse {
     latencyMs: number;
     note: string;
   };
+  deckEvidence?: DeckEvidence;
   citations: {
     provider: "Tavily";
     jurisdiction: string;

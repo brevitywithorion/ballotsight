@@ -10,16 +10,29 @@ BallotSight watches public pre-election Logic & Accuracy (L&A) test deck videos 
 
 ---
 
+**Live demo:** https://ballotsight.ahflipper.workers.dev
+
+## Bundled benchmark (1:1 alignment)
+
+The preloaded workbench decks are generated directly from [`public/media/benchmark-cases.json`](./public/media/benchmark-cases.json), so the ballot scans, thermal tapes, `la-test-deck-discrepancy.mp4`, the 30-second sample video and the recount engine all describe the same data.
+
+| Deck | Workbench ID | Ballots | Printed tape | Checksum | Expected |
+| --- | --- | --- | --- | --- | --- |
+| A — Clean Control | `clean-control-2026` | `deck-a-ballot-01..06.png` | `tape-clean.png` | `654D-E1C8` | PASS, 0 discrepancies |
+| B — Planted Discrepancy | `planted-discrepancy-2026` | `deck-b-ballot-01..06.png` | `tape-discrepancy.png` | `F2A4-B8F2` | 2 discrepancies |
+
+Contests: COUNTY CLERK, PROPOSITION A, SCHOOL BOARD DISTRICT 3, PRECINCT CONSTABLE. Video sample frames: Ballot #1 `00:01.2`, #2 `00:03.6`, #3 `00:06.0`, #4 `00:08.4`, #5 `00:10.8`, #6 `00:13.2`; results tape `00:16.2`.
+
 ## Architecture
 
 1. **Direct Nebius Token Factory Vision Adapter (`worker/nebius.ts`)**
    - Calls `https://api.studio.nebius.com/v1/chat/completions` directly (no router) targeting `nvidia/Nemotron-3.5-Super-VL` (configurable via `NEBIUS_MODEL` and `NEBIUS_API_BASE`).
-   - Extracts structured ballot marks, oval fill scores, confidence scores, and printed tabulator tape totals from ballot/tape images.
+   - When live, loads the selected deck's bundled ballot scans and printed tape from static assets (or the judge's uploaded images) and sends them to the model, which reads the ballot marks. Requests time out after 25 s, and failures fall back to a labeled replay that reports only a safe reason (HTTP status, timeout) — never a secret.
    - When `NEBIUS_API_KEY` is not set, cleanly runs in clearly-labeled `demo-replay` mode using the bundled mock L&A ground truth so judges can test every workflow immediately, switching seamlessly to `live` inference the moment `NEBIUS_API_KEY` is configured.
 
 2. **Deterministic Recount Engine (`src/lib/recount.ts`)**
    - Pure TypeScript tabulation engine — LLMs never do the vote arithmetic.
-   - Independently computes per-contest candidate totals, valid undervotes, and overvotes, diffs every row against the printed results tape, isolates causal ballot frames (e.g., `0:22` Ballot `LA-402-07` candidate swap and `0:27` Ballot `LA-402-11` missed light mark), and signs an immutable SHA-256 audit hash via Web Crypto.
+   - Independently computes per-contest candidate totals, valid undervotes, and overvotes, diffs every row against the printed results tape, isolates causal ballot frames. On the bundled **Bexar Test Precinct 042** benchmark (Deck B) it catches **Ballot #3 at `00:06.0`** (Proposition A filled FOR, tape recorded AGAINST) and **Ballot #5 at `00:10.8`** (County Clerk filled MARIA VASQUEZ, tape recorded an undervote), and signs an immutable SHA-256 audit hash via Web Crypto.
 
 3. **Tavily Jurisdiction Rule Lookup (`worker/tavily.ts`)**
    - Queries `https://api.tavily.com/search` at runtime when `TAVILY_API_KEY` is configured to cite applicable state L&A testing statutes and EAC guidance, with clearly-labeled verified cached statutory citations in demo mode.
@@ -36,6 +49,20 @@ BallotSight watches public pre-election Logic & Accuracy (L&A) test deck videos 
 - `POST /api/audit` — Runs Nemotron 3.5 Super VL extraction (or deterministic benchmark replay), deterministic recount, and Tavily jurisdiction citations.
 - `POST /api/checklist` — Generates a human-approved, draft-only Composio L&A audit checklist packet.
 
+### Hardening
+
+- Security headers on every response: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`.
+- `/api/*` responses are `Cache-Control: no-store`.
+- JSON bodies are capped at 2 MiB (`413`); malformed JSON or unknown `deckId` → `400`; non-JSON content type → `415`; unsupported method → `405` with `Allow`.
+- Live smoke test against any deployment:
+
+```bash
+node scripts/live-smoke.mjs https://ballotsight.ahflipper.workers.dev
+# or: npm run smoke
+```
+
+The smoke test checks the landing page, media, health, both decks' exact discrepancy math, the checklist approval gate, the 400/405/413/404 guards, and prints whether `NEBIUS_API_KEY`, `TAVILY_API_KEY` and `COMPOSIO_API_KEY` are active. Once `NEBIUS_API_KEY` is set as a Worker secret it also asserts Deck B runs in `live` mode.
+
 ---
 
 ## Local Setup & Tests
@@ -46,6 +73,7 @@ npm test          # Runs Vitest unit + Worker API tests
 npm run typecheck # Runs TypeScript strict check
 npm run build     # Builds Vite frontend (web-dist/) + esbuild Worker (worker-dist/)
 npm run dev       # Local Vite dev server
+npm run smoke     # Live smoke test against the deployed Worker
 ```
 
 ### Environment Variables (Cloudflare Worker Secrets)

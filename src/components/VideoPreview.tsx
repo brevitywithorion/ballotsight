@@ -16,7 +16,7 @@ export function VideoPreview() {
               : "18-Second Raw L&A Test Deck Footage (Timestamped)"}
           </strong>
         </span>
-        <span className="badge badge-fail">DIVERGENCE @ 0:22</span>
+        <span className="badge badge-fail">DIVERGENCE @ 00:06.0 · BALLOT #3</span>
       </div>
 
       {!videoError ? (
@@ -39,7 +39,7 @@ export function VideoPreview() {
           </div>
           <p style={{ margin: "0 0 12px", fontSize: "0.86rem", color: "#9eb0cc" }}>
             Independent Nemotron 3.5 Super VL tally tracks the printed tabulator tape ballot-by-ballot, diverges at{" "}
-            <strong style={{ color: "#fb7185" }}>0:22 (Ballot LA-402-07)</strong>, and jumps directly to the causal
+            <strong style={{ color: "#fb7185" }}>00:06.0 (Deck B Ballot #3)</strong>, and jumps directly to the causal
             frame.
           </p>
           <img

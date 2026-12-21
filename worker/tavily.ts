@@ -1,4 +1,5 @@
 import type { ExecutionMode, JurisdictionCitation } from "../src/lib/types";
+import { describeUpstreamError, UPSTREAM_TIMEOUT_MS } from "./errors";
 
 export interface TavilyEnv {
   TAVILY_API_KEY?: string;
@@ -103,6 +104,7 @@ export async function lookupJurisdictionRules(
         max_results: 3,
         include_domains: [".gov", "eac.gov", "legislature.mi.gov", "azleg.gov", "capitol.texas.gov"],
       }),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
 
     if (!res.ok) throw new Error(`Tavily HTTP ${res.status}`);
@@ -126,7 +128,7 @@ export async function lookupJurisdictionRules(
       note: `Live Tavily runtime citation search completed for ${normalized}.`,
     };
   } catch (err) {
-    const reason = err instanceof Error ? err.message : "unknown error";
+    const reason = describeUpstreamError("Tavily", err);
     return {
       provider: "Tavily",
       jurisdiction: normalized,

@@ -1,4 +1,5 @@
 import type { ChecklistDraftRequest, ChecklistDraftResponse } from "../src/lib/types";
+import { describeUpstreamError, UPSTREAM_TIMEOUT_MS } from "./errors";
 
 export interface ComposioEnv {
   COMPOSIO_API_KEY?: string;
@@ -80,6 +81,7 @@ export async function createHumanApprovedChecklistDraft(
         "x-api-key": apiKey,
         "Content-Type": "application/json",
       },
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
       body: JSON.stringify({
         connectedAccountId,
         input: {
@@ -103,7 +105,7 @@ export async function createHumanApprovedChecklistDraft(
       note: "Live Composio draft checklist created after explicit human approval.",
     };
   } catch (err) {
-    const reason = err instanceof Error ? err.message : "unknown error";
+    const reason = describeUpstreamError("Composio", err);
     return {
       provider: "Composio",
       mode: "preview-draft",
