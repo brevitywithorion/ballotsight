@@ -10,7 +10,7 @@
     "run_worker_first": true
   },
   "vars": {
-    "NEBIUS_API_BASE": "https://api.studio.nebius.com/v1",
+    "NEBIUS_API_BASE": "https://api.tokenfactory.nebius.com/v1",
     "NEBIUS_MODEL": "nvidia/Nemotron-3.5-Super-VL",
     "APP_ENV": "production"
   }

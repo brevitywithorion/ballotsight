@@ -23,7 +23,7 @@ export interface VisionImage {
   dataUrl: string;
 }
 
-const DEFAULT_API_BASE = "https://api.studio.nebius.com/v1";
+const DEFAULT_API_BASE = "https://api.tokenfactory.nebius.com/v1";
 const DEFAULT_MODEL = "nvidia/Nemotron-3.5-Super-VL";
 
 export function getNebiusConfig(env: NebiusEnv) {
@@ -100,7 +100,7 @@ function normalizeTape(tape: ContestTapeTotals[]): ContestTapeTotals[] {
 
 /**
  * Direct Nebius Token Factory vision client targeting NVIDIA Nemotron 3.5 Super VL.
- * Calls https://api.studio.nebius.com/v1/chat/completions directly (no third-party router).
+ * Calls https://api.tokenfactory.nebius.com/v1/chat/completions directly (no third-party router).
  * Without NEBIUS_API_KEY it returns a clearly-labeled deterministic replay of the benchmark
  * ground truth. With NEBIUS_API_KEY it sends the ballot scans + printed tape to the model and
  * uses the model's reading of the ballot marks; the printed tape totals come from the model when

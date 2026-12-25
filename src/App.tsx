@@ -76,7 +76,7 @@ export default function App() {
                 <div className="step-num">01 · VISION EXTRACTION</div>
                 <h3>Nemotron 3.5 Super VL</h3>
                 <p>
-                  Direct API call to <span className="mono">api.studio.nebius.com/v1/chat/completions</span> (no router)
+                  Direct API call to <span className="mono">api.tokenfactory.nebius.com/v1/chat/completions</span> (no router)
                   reads ballot ovals, fill scores, and printed tabulator results tapes.
                 </p>
               </div>

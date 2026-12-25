@@ -26,7 +26,7 @@ Contests: COUNTY CLERK, PROPOSITION A, SCHOOL BOARD DISTRICT 3, PRECINCT CONSTAB
 ## Architecture
 
 1. **Direct Nebius Token Factory Vision Adapter (`worker/nebius.ts`)**
-   - Calls `https://api.studio.nebius.com/v1/chat/completions` directly (no router) targeting `nvidia/Nemotron-3.5-Super-VL` (configurable via `NEBIUS_MODEL` and `NEBIUS_API_BASE`).
+   - Calls `https://api.tokenfactory.nebius.com/v1/chat/completions` directly (no router) targeting `nvidia/Nemotron-3.5-Super-VL` (configurable via `NEBIUS_MODEL` and `NEBIUS_API_BASE`).
    - When live, loads the selected deck's bundled ballot scans and printed tape from static assets (or the judge's uploaded images) and sends them to the model, which reads the ballot marks. Requests time out after 25 s, and failures fall back to a labeled replay that reports only a safe reason (HTTP status, timeout) — never a secret.
    - When `NEBIUS_API_KEY` is not set, cleanly runs in clearly-labeled `demo-replay` mode using the bundled mock L&A ground truth so judges can test every workflow immediately, switching seamlessly to `live` inference the moment `NEBIUS_API_KEY` is configured.
 
@@ -80,7 +80,7 @@ npm run smoke     # Live smoke test against the deployed Worker
 
 - `NEBIUS_API_KEY` — Nebius Token Factory API key (enables live `nvidia/Nemotron-3.5-Super-VL` calls)
 - `NEBIUS_MODEL` — Optional override (default: `nvidia/Nemotron-3.5-Super-VL`)
-- `NEBIUS_API_BASE` — Optional override (default: `https://api.studio.nebius.com/v1`)
+- `NEBIUS_API_BASE` — Optional override (default: `https://api.tokenfactory.nebius.com/v1`)
 - `TAVILY_API_KEY` — Tavily API key for live jurisdiction statutory search
 - `COMPOSIO_API_KEY` + `COMPOSIO_CONNECTED_ACCOUNT_ID` — Composio credentials for live draft-only Google Docs checklist creation
 

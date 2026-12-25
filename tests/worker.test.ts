@@ -26,7 +26,7 @@ describe("BallotSight Cloudflare Worker API", () => {
     expect(res.headers.get("cache-control")).toBe("no-store");
     const body = (await res.json()) as any;
     expect(body.ok).toBe(true);
-    expect(body.nebius.endpoint).toBe("https://api.studio.nebius.com/v1/chat/completions");
+    expect(body.nebius.endpoint).toBe("https://api.tokenfactory.nebius.com/v1/chat/completions");
     expect(body.nebius.model).toBe("nvidia/Nemotron-3.5-Super-VL");
     expect(body.nebius.mode).toBe("demo-replay");
     expect(body.nebius.configured).toBe(false);
@@ -174,7 +174,7 @@ describe("Live Nebius Token Factory path (mocked upstream)", () => {
       new Response(new Uint8Array([137, 80, 78, 71]), { headers: { "content-type": "image/png" } , status: new URL(req.url).pathname.startsWith("/media/") ? 200 : 404 }),
   };
 
-  it("sends bundled Deck B ballot + tape images directly to api.studio.nebius.com and uses model marks", async () => {
+  it("sends bundled Deck B ballot + tape images directly to api.tokenfactory.nebius.com and uses model marks", async () => {
     const decks = (await (await worker.fetch(new Request("https://ballotsight.test/api/decks"), {})).json()) as any;
     const deckB = decks.decks.find((d: any) => d.id === "planted-discrepancy-2026");
     const modelBallots = deckB.ballots.map((b: any) => ({
@@ -193,7 +193,7 @@ describe("Live Nebius Token Factory path (mocked upstream)", () => {
       NEBIUS_API_KEY: "test-key-not-real",
     });
     const body = (await res.json()) as any;
-    const nebiusCall = fetchMock.mock.calls.find((c) => String(c[0]).startsWith("https://api.studio.nebius.com/v1/chat/completions"));
+    const nebiusCall = fetchMock.mock.calls.find((c) => String(c[0]).startsWith("https://api.tokenfactory.nebius.com/v1/chat/completions"));
     expect(nebiusCall).toBeDefined();
     const sent = JSON.parse((nebiusCall as any)[1].body);
     expect(sent.model).toBe("nvidia/Nemotron-3.5-Super-VL");

@@ -59,7 +59,7 @@ let health = null;
   check("GET /api/health security headers", securityHeadersOk(res));
   check(
     "Nebius direct endpoint + model",
-    json?.nebius?.endpoint === "https://api.studio.nebius.com/v1/chat/completions" && json?.nebius?.model === "nvidia/Nemotron-3.5-Super-VL",
+    json?.nebius?.endpoint === "https://api.tokenfactory.nebius.com/v1/chat/completions" && json?.nebius?.model === "nvidia/Nemotron-3.5-Super-VL",
     `${json?.nebius?.model} @ ${json?.nebius?.endpoint}`
   );
   console.log(`\nProvider modes:`);
