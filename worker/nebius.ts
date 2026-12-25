@@ -1,5 +1,5 @@
 import type { ContestDefinition, ContestTapeTotals, ExecutionMode, ExtractedBallotFrame } from "../src/lib/types";
-import { describeUpstreamError, stripJsonFence, UPSTREAM_TIMEOUT_MS } from "./errors";
+import { describeUpstreamError, NEBIUS_TIMEOUT_MS, stripJsonFence } from "./errors";
 
 export interface NebiusEnv {
   NEBIUS_API_KEY?: string;
@@ -177,7 +177,7 @@ export async function extractBallotsWithNemotronVL(params: {
       body: JSON.stringify({
         model,
         temperature: 0,
-        max_tokens: 4000,
+        max_tokens: 12000,
         response_format: { type: "json_object" },
         messages: [
           {
@@ -188,7 +188,7 @@ export async function extractBallotsWithNemotronVL(params: {
           { role: "user", content: contentParts },
         ],
       }),
-      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      signal: AbortSignal.timeout(NEBIUS_TIMEOUT_MS),
     });
 
     if (!response.ok) {
@@ -217,6 +217,6 @@ export async function extractBallotsWithNemotronVL(params: {
       printedTape: tapeFromModel ? normalizeTape(parsed.printedTape as ContestTapeTotals[]) : params.fallbackTape,
     };
   } catch (err) {
-    return replay(`Live Nebius call fell back to deterministic replay (${describeUpstreamError("Nebius Token Factory", err)}).`);
+    return replay(`Live Nebius call fell back to deterministic replay (${describeUpstreamError("Nebius Token Factory", err, NEBIUS_TIMEOUT_MS)}).`);
   }
 }
