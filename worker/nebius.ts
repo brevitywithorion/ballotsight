@@ -73,13 +73,21 @@ function normalizeBallots(ballots: ExtractedBallotFrame[], fallback: ExtractedBa
       frameTimestampSec: Number.isFinite(b.frameTimestampSec) ? b.frameTimestampSec : ref?.frameTimestampSec ?? 0,
       timestampLabel: typeof b.timestampLabel === "string" && b.timestampLabel ? b.timestampLabel : ref?.timestampLabel ?? "00:00.0",
       imagePath: b.imagePath ?? ref?.imagePath,
-      marks: b.marks.map((m) => ({
+      marks: b.marks.map((m) => {
+        // The tabulator's per-ballot record (tabulatorReadAs / tapeRecordedOptionId) is benchmark
+        // metadata, not something printed on the ballot image, so carry it over from the deck frame.
+        // It lets the recount engine name the causal ballot and timestamp for a tape mismatch.
+        const refMark = ref?.marks.find((rm) => rm.contestId === String(m.contestId));
+        return {
         contestId: String(m.contestId),
         selectedOptionIds: Array.isArray(m.selectedOptionIds) ? m.selectedOptionIds.map(String) : [],
         bubbleFillScore: typeof m.bubbleFillScore === "number" ? m.bubbleFillScore : 0.9,
         confidence: typeof m.confidence === "number" ? m.confidence : 0.9,
         visualNote: typeof m.visualNote === "string" ? m.visualNote : undefined,
-      })),
+        ...(refMark?.tabulatorReadAs !== undefined ? { tabulatorReadAs: refMark.tabulatorReadAs } : {}),
+        ...(refMark?.tapeRecordedOptionId !== undefined ? { tapeRecordedOptionId: refMark.tapeRecordedOptionId } : {}),
+        };
+      }),
     };
   });
 }
